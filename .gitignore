@@ -1,0 +1,19 @@
+# Зависимости
+node_modules/
+
+# Результат сборки
+build/
+
+# Настройки IDE
+.idea/
+.vscode/
+
+# Архивы и логи
+*.zip
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Локальные переменные окружения
+.env
+.env.local
