@@ -5,7 +5,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - BROWSER=none
       - HOST=0.0.0.0
       - PORT=3000
+      - GIGACHAT_AUTH_KEY=${GIGACHAT_AUTH_KEY}
     restart: unless-stopped

@@ -1,17 +1,24 @@
-FROM node:20-alpine
+FROM node:20-alpine AS build
 
-WORKDIR /ap
+WORKDIR /app
 
 COPY package.json tsconfig.json ./
 RUN yarn install
 
 COPY public ./public
 COPY src ./src
+RUN yarn build
 
-ENV BROWSER=none
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY server ./server
+COPY --from=build /app/build ./build
+
 ENV HOST=0.0.0.0
 ENV PORT=3000
 
 EXPOSE 3000
 
-CMD ["yarn", "start"]
+CMD ["node", "server/index.js"]

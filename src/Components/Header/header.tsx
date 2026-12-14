@@ -6,8 +6,8 @@ import { EMPTY_VALUES } from '../../Types/milling';
 import { HeaderItem, HeaderMenuItem } from './types';
 
 const menuItems: HeaderMenuItem[] = [
-  { id: HeaderItem.Reset, title: 'Сбросить' },
   { id: HeaderItem.Open, title: 'Открыть расчет' },
+  { id: HeaderItem.Reset, title: 'Сбросить' },
   { id: HeaderItem.Save, title: 'Сохранить расчет' },
 ];
 
