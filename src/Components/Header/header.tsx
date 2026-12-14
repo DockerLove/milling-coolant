@@ -2,9 +2,11 @@ import { ChangeEvent, useRef, useState } from 'react';
 import { Alert, AppBar, Box, Button, Snackbar, Toolbar, Typography } from '@mui/material';
 import { useMilling } from '../../Context/MillingContext';
 import { parseCalculation, saveCalculation } from '../../Utils/calculationFile';
+import { EMPTY_VALUES } from '../../Types/milling';
 import { HeaderItem, HeaderMenuItem } from './types';
 
 const menuItems: HeaderMenuItem[] = [
+  { id: HeaderItem.Reset, title: 'Сбросить' },
   { id: HeaderItem.Open, title: 'Открыть расчет' },
   { id: HeaderItem.Save, title: 'Сохранить расчет' },
 ];
@@ -23,6 +25,9 @@ export function Header() {
     if (id === HeaderItem.Save) {
       saveCalculation(values);
       setNotice({ severity: 'success', text: 'Расчет сохранён в файл' });
+    } else if (id === HeaderItem.Reset) {
+      update(EMPTY_VALUES);
+      setNotice({ severity: 'success', text: 'Параметры сброшены' });
     } else {
       fileInput.current?.click();
     }
@@ -49,7 +54,7 @@ export function Header() {
     <AppBar position="static">
       <Toolbar>
         <Typography variant="h6" sx={{ flexGrow: 1 }}>
-          Расчет режимов резания при фрезеровании
+          Разработка алгоритма автоматического выбора СОЖ для фрезерования
         </Typography>
         <Box sx={{ display: 'flex', gap: 1 }}>
           {menuItems.map((mi) => (

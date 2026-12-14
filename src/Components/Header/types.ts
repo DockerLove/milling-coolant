@@ -2,6 +2,7 @@
 export enum HeaderItem {
   Open = 'open',
   Save = 'save',
+  Reset = 'reset',
 }
 
 export interface HeaderMenuItem {
